@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#096 Rain Notifier — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 38a13 13 0 1 1 4-25 16 16 0 0 1 30 6 11 11 0 0 1-4 19z" fill="#dceef8"/><path d="M20 46l-3 8M32 46l-3 8M44 46l-3 8" stroke="#3d8bc2" stroke-width="5" stroke-linecap="round"/></svg>
+<div><div class="tag">#096 · Intermediate · TOUSI Project</div><h1>Rain Notifier</h1><div>Threshold rules over a simulated forecast, with a notification log.</div></div>
+</header>
+<main>
+<section class="card"><h2>Simulated forecast</h2>
+<p class="note"><strong>Simulated data (labelled):</strong> this forecast is generated locally from a seeded pseudo-random model. It is <strong>not</strong> real weather, uses no weather API, and notifications are simulated log entries — nothing is pushed to your phone.</p>
+<label>City / place name<input id="city" value="Tadipatri"></label>
+<label>Day offset (0 = today, up to 6)<input id="dayOffset" type="number" min="0" max="6" value="0"></label>
+<div class="err" id="fErr"></div>
+<button id="forecastBtn">Generate simulated forecast</button>
+<button class="alt" id="reshuffleBtn">New random scenario</button>
+<div id="forecastOut"></div>
+</section>
+<section class="card"><h2>Alert rules</h2>
+<label>Rule name<input id="rName" placeholder="e.g. Carry umbrella"></label>
+<label>Trigger when rain probability is at least (%)<input id="rProb" type="number" min="1" max="100" value="60"></label>
+<label>…or expected rain is at least (mm in an hour)<input id="rMm" type="number" min="0" step="0.5" value="2"></label>
+<div class="err" id="rErr"></div>
+<button id="addRule">Add rule</button>
+<div id="rules"></div>
+<h2>Notification log (simulated)</h2>
+<button id="checkBtn">Run check against forecast</button>
+<button class="alt" id="clearLog">Clear log</button>
+<p id="checkStatus" role="status"></p>
+<div id="log"></div>
+</section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
